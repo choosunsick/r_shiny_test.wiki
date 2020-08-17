@@ -49,7 +49,7 @@ docker pull rocker/shiny-verse
 docker run --rm -p 3838:3838 rocker/shiny-verse
 ```
 
- 이 도커 컨테이너가 실행 되면 다음 http://localhost:3838을 통해 확인할 수 있습니다. 이제 필요한 것은 도커라이징할 샤이니 앱만 만들면 됩니다.
+ 이 도커 컨테이너가 실행 되면 다음 http://localhost:3838 을 통해 확인할 수 있습니다.
 
 ### 샤이니 앱 만들기
 
@@ -62,7 +62,7 @@ docker run --rm -p 3838:3838 rocker/shiny-verse
 
 ### Dockerizing 하기
 
-이제 마지막으로 도커 컨테이너를 만들고 실행시키는 일만 남았습니다. 도커 컨테이너를 만드는데 중요한 것은 Dockerfile과 스크립트 파일을 만드는 것입니다. Dockerfile은 앱을 실행시키는데 필요한 패키지나 데이터 등의 조건들을 보유하게 해줍니다. 아래는 Dockerfile의 기본적인 형식입니다.
+이제 마지막으로 도커 컨테이너를 만들고 실행시키는 일만 남았습니다. 도커 컨테이너를 만드는데 중요한 것은 Dockerfile과 스크립트 파일을 만드는 것입니다. Dockerfile은 앱을 실행시키는데 필요한 패키지나 데이터 등의 조건들을 보유하게 해줍니다. Dockerfile에 대한 자세한 내용은 [Dockerfile best practice](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)에서 확인할 수 있습니다. 아래는 Dockerfile의 기본적인 형식입니다.
 
 ```
 FROM rocker/shiny-verse:latest
