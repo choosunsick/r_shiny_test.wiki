@@ -46,10 +46,10 @@ For more examples and ideas, visit:
 ```
 docker pull rocker/shiny-verse
 
-docker run --rm -p 80:3838 rocker/shiny-verse
+docker run --rm -p 3838:3838 rocker/shiny-verse
 ```
 
- 이 도커 컨테이너가 실행 되면 다음 [링크](http://localhost:80/)를 통해 확인할 수 있습니다. 이제 필요한 것은 도커라이징할 샤이니 앱만 만들면 됩니다.
+ 이 도커 컨테이너가 실행 되면 다음 http://localhost:3838을 통해 확인할 수 있습니다. 이제 필요한 것은 도커라이징할 샤이니 앱만 만들면 됩니다.
 
 ### 샤이니 앱 만들기
 
@@ -89,7 +89,7 @@ COPY shiny-server.sh /usr/bin/shiny-server.sh
 COPY app.R /srv/shiny-server
 
 # select port
-EXPOSE 3838
+EXPOSE 80
 
 # allow permission
 RUN ["chmod", "+x", "/usr/bin/shiny-server.sh"]
@@ -134,4 +134,4 @@ Successfully tagged test-shiny-app:latest
 
 ```
 
-이제 이미지가 생성되었으니 `docker run -p 3838:3838 MyDockerImageNAME` 의 형식으로 실행하면 지정한 포트번호에서 앱이 실행되는 것을 확인할 수 있습니다. 실행된 앱을 확인하고 싶으면 http://localhost:3838/ 을 입력하면 됩니다.
+이제 이미지가 생성되었으니 `docker run -p 3838:3838 MyDockerImageNAME` 의 형식으로 실행하면 지정한 포트번호에서 앱이 실행되는 것을 확인할 수 있습니다. 실행된 앱을 확인하고 싶으면 http://localhost:80/ 을 입력하면 됩니다.
