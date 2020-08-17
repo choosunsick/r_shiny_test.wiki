@@ -12,9 +12,9 @@
 
  샤이니 앱을 도커라이징 하기위해 필요한 준비물을 알아봅시다. 먼저 샤이니 앱을 만들 수 있는 R studio가 필요합니다. 다음 준비물은 도커(Docker)입니다. R studio의 설치방법은 해당 [링크](https://rstudio.com/products/rstudio/download/)에서 무료로 다운 받을 수 있습니다.
 
-### 도커의 설치와 r-shiny 도커 실행시키기
+### 도커의 설치와 r-shiny 도커 실행시키기 
 
- 도커의 설치는 간단합니다. [링크](https://docs.docker.com/engine/install/)에서 자신의 os 체제에 맞는 버전의 도커를 설치하실 수 있습니다. 도커가 설치되고 잘 실행되었는지 확인하려면 터미널 혹은 cmd를 열고 `docker run hello-world`를 실행하면 아래와 같은 문구가 출력되는 것을 볼 수 있습니다. 만약 아래의 문구가 아니라 에러가 나올 경우 도커를 삭제하고 재설치 해야합니다. 참고로 도커의 제거하는 경우 os 별로 다르며, 복잡한 과정을 따르기에 잘 찾아보고 진행하는 것이 좋습니다.
+ 먼저 도커를 설치해야합니다. [도커 홈페이지](https://docs.docker.com/engine/install/)에서 자신의 os 체제에 맞는 것을 설치하세요. 도커가 잘 설치되었는지 확인하려면 터미널 혹은 cmd에서 `docker run hello-world`를 실행하면 아래와 같은 문구가 출력되는 것을 볼 수 있습니다. 만약 그렇지 않다면 도커가 제대로 설치되지 않은 것입니다.
 
 ```
 
@@ -41,9 +41,11 @@ For more examples and ideas, visit:
 
 ```
 
- 이제 도커가 실행되었다면 샤이니와 R을 사용할 수 있는 도커를 실행시킬 차례입니다. 아래의 명령어를 통해 R과 샤이니, tidyverse가 설치된 도커 환경을 사용할 수 있습니다. 해당 도커 컨테이너 실행 및 설치와 관련해서 자세한 내용은 [rocker 공식 사이트](https://hub.docker.com/r/rocker/shiny)에서 확인할 수 있습니다.
+도커가 잘 설치되었으면, R과 샤이니, tidyverse가 설치된 도커 컨테이너를 가져온 다음 실행시켜 보겠습니다. 먼저 docker pull 명령어로 도커 컨테이너를 설치합니다. 컨테이너가 설치된 이후 docker run 명령어로 실행시켜줍니다. 해당 도커 컨테이너 실행 및 설치와 관련해서 더 자세한 내용은 [rocker 공식 소개 페이지](https://hub.docker.com/r/rocker/shiny)에서 확인할 수 있습니다.
 
 ```
+docker pull rocker/shiny-verse
+
 docker run --rm -p 80:3838 rocker/shiny-verse
 ```
 
