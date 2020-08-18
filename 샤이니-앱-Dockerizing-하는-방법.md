@@ -122,10 +122,9 @@ chown shiny.shiny /var/log/shiny-server
 exec shiny-server >> /var/log/shiny-server.log 2>&1
 
 ```
+## 앱 만들어 실행하기
 
-## 앱 배포하기
-
-이제 앱을 배포할 차례입니다. 먼저 터미널을 열어서 Dockerfile이 포함된 폴더로 이동해줍니다. `docker build -t <NAME> <DOCKERFILE_PATH>` 그리고 위 형식에 맞추어 도커 이미지를 생성해줍니다. 참고로 `<NAME>`은 도커 이미지 파일의 이름을 의미하며, 이후 이미지를 실행시킬 때 사용됩니다. `<DOCKERFILE_PATH>` Dockerfile의 파일 경로입니다. 참고로 이미 폴더에있는 경우에는 .을 입력하면 됩니다. 예를 들면 `docker build -t test-shiny-app  .`와 같은 형식으로 입력하면 도커 이미지가 생성됩니다. 에러 없이 무사히 이미지가 생성될 경우 마지막에 아래와 같은 두 줄을 볼 수 있습니다. 
+이제 앱을 만들고 실행할 차례입니다. 먼저 터미널을 열어서 Dockerfile이 포함된 폴더로 이동해줍니다. `docker build -t <NAME> <DOCKERFILE_PATH>` 그리고 위 형식에 맞추어 도커 이미지를 생성해줍니다. 참고로 `<NAME>`은 도커 이미지 파일의 이름을 의미하며, 이후 이미지를 실행시킬 때 사용됩니다. `<DOCKERFILE_PATH>` Dockerfile의 파일 경로입니다. 참고로 이미 폴더에있는 경우에는 .을 입력하면 됩니다. 예를 들면 `docker build -t test-shiny-app  .`와 같은 형식으로 입력하면 도커 이미지가 생성됩니다. 에러 없이 무사히 이미지가 생성될 경우 마지막에 아래와 같은 두 줄을 볼 수 있습니다. 
 
 ```
 
