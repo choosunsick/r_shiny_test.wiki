@@ -41,7 +41,7 @@ For more examples and ideas, visit:
 
 ```
 
-도커가 잘 설치되었으면, R과 샤이니, tidyverse가 설치된 도커 컨테이너를 가져온 다음 실행시켜 보겠습니다. 먼저 docker pull 명령어로 도커 컨테이너를 설치합니다. 컨테이너가 설치된 이후 docker run 명령어로 실행시켜줍니다. 해당 도커 컨테이너 실행 및 설치와 관련해서 더 자세한 내용은 [rocker 공식 소개 페이지](https://hub.docker.com/r/rocker/shiny)에서 확인할 수 있습니다.
+도커가 잘 설치되었으면, R과 샤이니, tidyverse가 설치된 도커 컨테이너를 가져온 다음 실행시켜 보겠습니다. 터미널 혹은 CMD에서 `docker pull rocker/shiny-verse` 명령어로 도커 컨테이너를 가져와 설치합니다. 이 컨테이너가 설치된 이후 `docker run --rm -p 3838:3838 rocker/shiny-verse` 통해 설치된 컨테이너를 실행시켜줍니다. 해당 도커 컨테이너 실행 및 설치와 관련해서 더 자세한 내용은 [rocker-shiny-verse 소개 페이지](https://github.com/rocker-org/shiny)에서 확인할 수 있습니다.
 
 ```
 docker pull rocker/shiny-verse
