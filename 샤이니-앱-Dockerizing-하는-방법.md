@@ -49,7 +49,7 @@ docker pull rocker/shiny-verse
 docker run --rm -p 3838:3838 rocker/shiny-verse
 ```
 
- 이 도커 컨테이너가 실행 되면 다음 http://localhost:3838 을 통해 확인할 수 있습니다.
+ 이 도커 컨테이너가 실행 되면 다음 http://localhost:3838 을 통해 확인할 수 있습니다. 실행된 것을 확인하면 control c를 통해 샤이니 앱 실행을 종료할 수 있습니다. 이후 터미널이나 CMD를 그대로 사용하기 위해 실행된 것을 확인되면 control c를 통해 종료해주시기 바랍니다.
 
 ### 샤이니 앱 만들기
 
@@ -89,7 +89,7 @@ COPY shiny-server.sh /usr/bin/shiny-server.sh
 COPY app.R /srv/shiny-server
 
 # select port
-EXPOSE 80
+EXPOSE 3838
 
 # allow permission
 RUN ["chmod", "+x", "/usr/bin/shiny-server.sh"]
@@ -108,7 +108,7 @@ CMD ["/usr/bin/shiny-server.sh"]
 
 `COPY shiny-server.sh /usr/bin/shiny-server.sh`, `COPY app.R /srv/shiny-server` 는 도커 이미지에 샤이니 서버 구동에 필요한 스크립트와 샤이니 앱을 복사해주는 역할을 합니다. 차후 샤이니 앱을 구동하는데 필요한 외부 csv 데이터나 보조 스크립트 등이 있다면 이 줄에 마찬가지로 복사시켜줘야 합니다.
 
-`EXPOSE 80` 은 도커 이미지를 실행시킬 포트를 설정하는 줄입니다. 
+`EXPOSE 3838` 은 도커 이미지를 실행시킬 포트를 설정하는 줄입니다. 
 
 `RUN ["chmod", "+x", "/usr/bin/shiny-server.sh"]` 이 줄은 도커 이미지 컨테이너에서 chmod 명령어를 통해 파일을 실행할 수 있도록 해줍니다. 
 
